@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flores Amarillas — Mensaje de Amor</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel: rgba(255,255,255,0.06);
+      --yellow:#ffeb3b;
+      --petal-light:#fff176;
+      --petal-shadow:#fbc02d;
+      --center:#e65100;
+      --stem:#2e7d32;
+      --leaf:#1b5e20;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      background: radial-gradient(circle at 10% 10%, rgba(255,235,59,0.06), transparent 10%),
+                  linear-gradient(180deg,var(--bg), #071029 120%);
+      color: #fff;display:flex;align-items:center;justify-content:center;padding:20px;
+      overflow:hidden;
+    }
+
+    .card{
+      width:min(1100px,96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:18px;padding:36px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px);
+      display:grid;grid-template-columns: 1fr 420px;gap:28px;align-items:center;
+    }
+
+    .title{font-size:clamp(20px,3vw,28px);margin:0 0 12px 0;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.6)}
+    .message{font-size:clamp(18px,2.4vw,22px);line-height:1.4;min-height:120px;padding:20px;border-radius:12px;background:var(--panel)}
+
+    /* typewriter */
+    .typewrap{white-space:pre-wrap;overflow:hidden}
+    .cursor{display:inline-block;width:2px;height:1.1em;background:#fff;margin-left:6px;vertical-align:bottom;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    /* flower area */
+    .garden{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:center;height:420px;padding:10px}
+
+    .flower{
+      position:relative;width:120px;height:220px;display:flex;align-items:flex-end;justify-content:center;
+      animation:float 6s ease-in-out infinite;
+    }
+    @keyframes float{0%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(2deg)}100%{transform:translateY(0) rotate(-1deg)}}
+
+    .stem{width:8px;height:130px;background:linear-gradient(180deg,var(--stem), #114f1a);border-radius:6px;animation:stemSway 5s ease-in-out infinite alternate}
+    @keyframes stemSway{0%{transform:rotate(0deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+
+    .leaf{position:absolute;left:40px;bottom:70px;width:50px;height:22px;border-radius:50% 0 50% 0;transform:rotate(-40deg);background:linear-gradient(90deg,var(--leaf), #145127);animation:leafSway 4s ease-in-out infinite alternate}
+    @keyframes leafSway{0%{transform:rotate(-40deg) scale(1)}50%{transform:rotate(-30deg) scale(1.05)}100%{transform:rotate(-45deg) scale(0.95)}}
+
+    .petals{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);width:110px;height:110px;animation:petalSway 6s ease-in-out infinite alternate}
+    @keyframes petalSway{0%{transform:translateX(-50%) rotate(0deg)}50%{transform:translateX(-50%) rotate(2deg)}100%{transform:translateX(-50%) rotate(-2deg)}}
+
+    .petal{position:absolute;width:60px;height:80px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 30% 30%, var(--petal-light), var(--yellow) 60%, var(--petal-shadow));box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+    .petal.p1{top:0;left:25px;transform:rotate(0deg)}
+    .petal.p2{top:10px;left:-10px;transform:rotate(-50deg)}
+    .petal.p3{top:10px;right:-10px;transform:rotate(50deg)}
+    .petal.p4{bottom:10px;left:0;transform:rotate(120deg)}
+    .petal.p5{bottom:10px;right:0;transform:rotate(-120deg)}
+
+    .center{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffcc80, var(--center));box-shadow:0 6px 14px rgba(0,0,0,0.25)}
+
+    /* sparkle */
+    .sparkle{position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.8);filter:blur(0.6px);opacity:0;animation:spark 3s infinite}
+    @keyframes spark{0%{opacity:0;transform:translateY(0) scale(0.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-80px) scale(0.2)}}
+
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr}
+      .garden{height:300px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <h1 class="title">Un jardín de flores amarillas para ti</h1>
+      <div class="message">
+        <div class="typewrap" id="type"></div><span class="cursor" id="cursor"></span>
+      </div>
+    </div>
+
+    <div class="garden">
+      <div class="flower">
+        <div class="petals">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+        </div>
+        <div class="center"></div>
+        <div class="stem"></div>
+        <div class="leaf"></div>
+        <div class="sparkle" style="left:20px;bottom:20px;animation-delay:0.2s"></div>
+      </div>
+
+      <div class="flower">
+        <div class="petals">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+        </div>
+        <div class="center"></div>
+        <div class="stem"></div>
+        <div class="leaf" style="left:20px"></div>
+        <div class="sparkle" style="left:60px;bottom:90px;animation-delay:0.6s"></div>
+      </div>
+
+      <div class="flower">
+        <div class="petals">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+        </div>
+        <div class="center"></div>
+        <div class="stem"></div>
+        <div class="leaf"></div>
+        <div class="sparkle" style="left:40px;bottom:140px;animation-delay:1s"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lines = [
+      "Eres mi sol en los días nublados.",
+      "Con cada sonrisa haces florecer mi mundo.",
+      "Te quiero hoy, mañana y siempre.",
+      "Gracias por ser mi alegría.",
+      "te amo mucho pinchechita 💛"
+    ];
+
+    const el = document.getElementById('type');
+    const cursor = document.getElementById('cursor');
+    let line = 0, pos = 0;
+
+    function type(){
+      if(line >= lines.length) {
+        cursor.style.display = 'none'; // esconder cursor al final
+        return;
+      }
+      const text = lines[line];
+      if(pos < text.length){
+        el.textContent += text.charAt(pos);
+        pos++;
+        setTimeout(type, 70);
+      } else {
+        line++; pos=0;
+        if(line < lines.length){
+          setTimeout(()=>{el.textContent=''; type();},1500);
+        } else {
+          // mostrar la última frase fija
+          return;
+        }
+      }
+    }
+    setTimeout(type,600);
+
+    document.querySelectorAll('.flower').forEach(f=>{
+      const dur = 5 + Math.random()*2.5;
+      f.style.animationDuration = dur + 's';
+    });
+  </script>
+</body>
+</html>
